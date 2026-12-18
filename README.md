@@ -6,7 +6,6 @@ reference for [Trefle](https://trefle.io). Built with
 spec in `static/swagger.yaml` with Redoc.
 
 - API source and issues: [treflehq/trefle-api](https://github.com/treflehq/trefle-api)
-- Roadmap: [ROADMAP.md](https://github.com/treflehq/trefle-api/blob/master/ROADMAP.md)
 
 ## Working on it
 
