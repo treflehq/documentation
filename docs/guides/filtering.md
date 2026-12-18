@@ -451,6 +451,8 @@ The [reference](/reference) lists every filter key with the values it accepts. I
 | `foliage_texture` | `fine`, `medium`, `coarse` |
 | `edible`, `vegetable`, `complete_data`, `leaf_retention`… (booleans) | `true` or `false` (also `yes`/`no`, `1`/`0`) |
 
+`edible` and `vegetable` are `null` when nothing is known: `filter[edible]=false` does not return the species nobody has looked at. See [Unknown is null](/docs/advanced/plants-fields#unknown-is-null).
+
 `biological_type`, `sexuality`, `fruit_shape`, `inflorescence_type` and `toxicity` also have closed lists, given in the reference. Names (`common_name`, `scientific_name`, `genus_name`, `family_name`…) take free text.
 
 From 2.9.8, a value outside the list answers `400` and names the accepted values. Before 2.9.8 it answered `200` with wrong or empty results: `filter[status]=foobar` returned the species with no status, and `filter[flower_color]=pink` returned nothing.
