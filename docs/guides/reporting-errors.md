@@ -108,12 +108,9 @@ If you're not intimidated by big API calls, you can help us more by **correcting
 
 ### Testing
 
-If you want to test a report of a species, set the `notes` field to `TEST`. They will be not reviewed, and automatically rejected after some time.
-
-For example:
+There is no test mode: every report lands in the review queue, where a person reads it. If you only want to check that your request works, put `TEST` in the `notes` field so the reviewer can reject it straight away.
 
 ```bash
-# This correction will not be reviewed, and rejected after some time
 curl -XPOST -H "Content-type: application/json" \
             -d '{"notes":"TEST"}' \
             'https://trefle.io/api/v1/species/abies-alba/report?token=YOUR_TREFLE_TOKEN'
