@@ -18,15 +18,16 @@ The rank decides who wins when two sources claim the same field. It runs stronge
 | Rank | Source | What it contributes | Records linked |
 |---:|---|---|---:|
 | 1 | **Community corrections** | Values reviewed and accepted by a maintainer, submitted with a reference | — |
-| 3 | **[TRY](https://www.try-db.org)** | Plant traits from published measurements: life form, lifespan, flower and fruit characters, leaf texture, root depth, leaf C/N, Ellenberg indicators | 76 665 species (267 289 facts, since October 2026) |
-| 8 | **[POWO](https://powo.science.kew.org/)** (Kew) | Accepted names, authorship, synonymy, native range. The nomenclatural backbone | 1 242 348 |
-| 9 | **[World Flora Online](https://www.worldfloraonline.org/)** | Accepted names, including groups Kew does not cover | 360 940 |
-| 10 | **[IPNI](https://www.ipni.org/)** | Where and when a name was first published | 316 686 |
-| 11 | **[GBIF](https://www.gbif.org/)** | Occurrence records, common names, how often a species is observed | 360 318 |
-| 12 | **USDA PLANTS** | Agronomic ratings for the North American flora | Historical — see below |
-| 15 | **Baseflor / Catminat** (Philippe Julve) | Ecological indicator values, flowering period, flower colour, fruit type | ~3 500 species per indicator |
-| 18 | **[Pl@ntNet](https://plantnet.org/)** | Photographs, common names | 31 547 |
-| 21 | **Wikipedia** | Descriptions and common names — never numbers | Text only |
+| 2 | **Corrections accepted through the API** (`data`) | Referenced values accepted by an automated reviewer rather than a person. For names and authorship they rank under POWO | — |
+| 4 | **[TRY](https://www.try-db.org)** | Plant traits from published measurements: life form, lifespan, flower and fruit characters, leaf texture, root depth, leaf C/N, Ellenberg indicators | 76 665 species (267 289 facts, since October 2026) |
+| 9 | **[POWO](https://powo.science.kew.org/)** (Kew) | Accepted names, authorship, synonymy, native range. The nomenclatural backbone | 1 242 348 |
+| 10 | **[World Flora Online](https://www.worldfloraonline.org/)** | Accepted names, including groups Kew does not cover | 360 940 |
+| 11 | **[IPNI](https://www.ipni.org/)** | Where and when a name was first published | 316 686 |
+| 12 | **[GBIF](https://www.gbif.org/)** | Occurrence records, common names, how often a species is observed | 360 318 |
+| 13 | **USDA PLANTS** | Agronomic ratings for the North American flora | Historical — see below |
+| 16 | **Baseflor / Catminat** (Philippe Julve) | Ecological indicator values, flowering period, flower colour, fruit type | ~3 500 species per indicator |
+| 19 | **[Pl@ntNet](https://plantnet.org/)** | Photographs, common names | 31 547 |
+| 22 | **Wikipedia** | Descriptions and common names — never numbers | Text only |
 
 TRY has fed the database since October 2026. Its export gave us 267 289 trait claims on 76 665 species, each stored as a fact that names the TRY dataset it comes from. Where the species column was empty, the value was promoted into it: 84 159 columns were filled that way. The other claims sit beside a value held by a stronger source and are readable through the [facts endpoint](/docs/advanced/data-provenance).
 
@@ -42,14 +43,14 @@ These hold a place in the arbitration order so that connecting them later does n
 
 | Rank | Source | Intended contribution |
 |---:|---|---|
-| 2 | IUCN | Conservation status |
-| 4–7 | Flora Iberica, Flora of North America, Flora of China, Flora Europaea | Measured, peer-reviewed descriptions, authoritative for the flora they cover |
-| 13 | Tropicos | Nomenclature |
-| 14 | Tela Botanica | French flora |
-| 16 | Trees and Shrubs Online | Dendrological descriptions |
-| 17 | EOL | Aggregated descriptions |
-| 19 | Plants For A Future | Edibility and uses |
-| 20 | OpenFarm | Cultivation guidance |
+| 3 | IUCN | Conservation status |
+| 5–8 | Flora Iberica, Flora of North America, Flora of China, Flora Europaea | Measured, peer-reviewed descriptions, authoritative for the flora they cover |
+| 14 | Tropicos | Nomenclature |
+| 15 | Tela Botanica | French flora |
+| 17 | Trees and Shrubs Online | Dendrological descriptions |
+| 18 | EOL | Aggregated descriptions |
+| 20 | Plants For A Future | Edibility and uses |
+| 21 | OpenFarm | Cultivation guidance |
 
 The four regional floras sit above every global aggregator on purpose: within the flora they cover, a specialist description outranks a database that mostly relays.
 
@@ -57,7 +58,7 @@ The four regional floras sit above every global aggregator on purpose: within th
 
 A large part of the trait data predates the provenance system. It came from the USDA PLANTS database, it only ever applied to the North American flora, and most of those columns are no longer exposed by the API. Where one survives, treat it as historical.
 
-This matters for arbitration. A value written before provenance recording existed carries no fact, so nothing defends it on the record. Rather than let the weakest source overwrite good legacy data simply because no competitor was on file, an unbacked column value is treated as though claimed by a source at rank 7, the level of a regional flora. Only the six ranks above it may replace such a value; anything weaker can still fill a gap, and its claim is recorded as a competing fact either way.
+This matters for arbitration. A value written before provenance recording existed carries no fact, so nothing defends it on the record. Rather than let the weakest source overwrite good legacy data simply because no competitor was on file, an unbacked column value is treated as though claimed by a source at rank 8, the level of a regional flora. Only the seven ranks above it may replace such a value; anything weaker can still fill a gap, and its claim is recorded as a competing fact either way.
 
 ## Crediting a source
 

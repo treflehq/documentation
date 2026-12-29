@@ -136,6 +136,44 @@ And we got:
 
 This means that your submission has been created, and is pending validation.
 
+You can have one pending correction per species: submitting another one replaces it.
+
+### Changing a pending correction
+
+Until it is accepted or rejected, you can change your correction with a `PATCH` request on `/api/v1/corrections/{id}`. The fields you leave out keep their value; `correction` is replaced as a whole. [See in the reference](/reference/#operation/updateCorrection).
+
+```bash
+curl -XPATCH -H "Content-type: application/json" \
+             -d '{"source_reference":"https://conifersociety.org/conifers/abies-alba/"}' \
+             'https://trefle.io/api/v1/corrections/8?token=YOUR_TREFLE_TOKEN'
+```
+
+### Following corrections
+
+`GET /api/v1/corrections` lists every correction and `GET /api/v1/corrections/mine` yours. Both can be filtered and sorted, for example the oldest pending ones first:
+
+```bash
+curl -g 'https://trefle.io/api/v1/corrections?filter[change_status]=pending&order[created_at]=asc&token=YOUR_TREFLE_TOKEN'
+```
+
+Once a correction is decided, `change_status` is `accepted` or `rejected` and `review_comment` says why, when the reviewer left a comment.
+
+### Reviewing corrections
+
+This part is for admin accounts; any other account gets a `403`.
+
+```bash
+curl -XPOST -H "Content-type: application/json" -d '{"comment":"Checked against the reference"}' \
+            'https://trefle.io/api/v1/corrections/8/accept?token=YOUR_TREFLE_TOKEN'
+
+curl -XPOST -H "Content-type: application/json" -d '{"comment":"The reference is about another species"}' \
+            'https://trefle.io/api/v1/corrections/8/reject?token=YOUR_TREFLE_TOKEN'
+```
+
+- Accepted values are applied at once and recorded under the source [`data`](/docs/advanced/data-provenance#reading-a-disagreement).
+- A `422` means nothing was written and the correction is still pending: a stronger source already gives one of the values, a value is implausible, or the correction is a deletion or an automated check, which are accepted in the admin only.
+- A `409` means the correction was already accepted or rejected.
+
 ### Testing
 
 If you want to test a correction on a species, set the `notes` field to `TEST`. They will be not reviewed, and automatically rejected after some time.

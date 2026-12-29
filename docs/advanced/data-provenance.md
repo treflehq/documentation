@@ -70,7 +70,7 @@ curl 'https://trefle.io/api/v1/species/SPECIES_SLUG/facts?token=YOUR_TREFLE_TOKE
   | jq '[.data[] | select(.attribute_name == "average_height_cm" and .status == "active")]'
 ```
 
-Two active rows with different values means the sources disagree, and the species payload shows the one from the higher-ranked source. Human-reviewed corrections (source `community`) always win.
+Two active rows with different values means the sources disagree, and the species payload shows the one from the higher-ranked source. Human-reviewed corrections (source `community`) always win. Corrections accepted through the API carry the source `data`: they come right after, except on names and authorship, where POWO ranks above them.
 
 ## Validation at ingestion
 
