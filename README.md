@@ -1,33 +1,26 @@
-# The Trefle Documentation
+# Trefle documentation
 
-[🌎 Website](https://trefle.io)  •  [🚀 Getting started](https://docs.trefle.io)  •  [📖 API Documentation](https://docs.trefle.io/reference)  •  [💡 Ideas and features](https://github.com/orgs/treflehq/projects/3)  •  [🐛 Issues](https://github.com/orgs/treflehq/projects/2)
+Source of [docs.trefle.io](https://docs.trefle.io), the guides and API
+reference for [Trefle](https://trefle.io). Built with
+[Docusaurus 3](https://docusaurus.io/); the reference page renders the OpenAPI
+spec in `static/swagger.yaml` with Redoc.
 
-[![View performance data on Skylight](https://badges.skylight.io/status/nz7MAOv6K6ra.svg)](https://oss.skylight.io/app/applications/nz7MAOv6K6ra) [![View performance data on Skylight](https://badges.skylight.io/rpm/nz7MAOv6K6ra.svg)](https://oss.skylight.io/app/applications/nz7MAOv6K6ra) [![View performance data on Skylight](https://badges.skylight.io/problem/nz7MAOv6K6ra.svg)](https://oss.skylight.io/app/applications/nz7MAOv6K6ra) [![View performance data on Skylight](https://badges.skylight.io/typical/nz7MAOv6K6ra.svg)](https://oss.skylight.io/app/applications/nz7MAOv6K6ra)
+- API source and issues: [treflehq/trefle-api](https://github.com/treflehq/trefle-api)
 
-This is the repository for the [Trefle documentation](https://docs.trefle.io). It's built using [Docusaurus 2](https://v2.docusaurus.io/), a modern static website generator.
+## Working on it
 
-### Installation
-
-```
-$ yarn
-```
-
-### Local Development
-
-```
-$ yarn start
+```bash
+yarn
+yarn start   # local server with live reload
+yarn build   # static site in build/
 ```
 
-This command starts a local development server and open up a browser window. Most changes are reflected live without having to restart the server.
+## The API reference
 
-### Build
+`static/swagger.yaml` is generated in trefle-api. A workflow there opens a pull
+request here whenever the spec changes on its `master`: merge the newest one,
+and close the older ones it replaces. Do not edit the file by hand.
 
-```
-$ yarn build
-```
+## Deployment
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-### Deployment
-
-Deployment is automated by pushing on `master` branch.
+Pushing to `master` builds and deploys the site.
